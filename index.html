@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>vhlcentral</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+  <style>
+    body { font-family: system-ui, -apple-system, sans-serif; }
+    .vhl-top { background-color: #0a0a0a; }
+  </style>
+</head>
+<body class="bg-gray-50 min-h-screen">
+
+  <!-- Top Black Bar -->
+  <div class="vhl-top text-white py-3 text-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 flex items-center justify-between">
+      <div class="flex items-center gap-8">
+        <span onclick="goToDashboard()" class="font-bold text-xl cursor-pointer">vhlcentral</span>
+      </div>
+      <div class="flex items-center gap-5">
+        <i onclick="alert('Chat opened (demo)')" class="fas fa-comment-dots text-2xl cursor-pointer"></i>
+        <div onclick="showProfile()" class="w-9 h-9 bg-blue-600 rounded-full flex items-center justify-center text-xl cursor-pointer hover:ring-2 hover:ring-white transition">
+          👩‍🎓
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Navigation -->
+  <div class="border-b bg-white sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-4">
+      <div class="flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-6">
+        <div class="flex items-center gap-4">
+          <img src="https://via.placeholder.com/140x45/003087/ffffff?text=Sentieri" alt="Sentieri" class="h-9">
+          <div onclick="switchToSecondPage()" 
+               class="bg-gray-100 hover:bg-gray-200 transition rounded-full px-5 py-2.5 text-sm font-medium flex items-center gap-2 cursor-pointer">
+            MLIT 102-03 Spring...
+            <i class="fas fa-chevron-down"></i>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-6 text-sm font-medium whitespace-nowrap overflow-x-auto pb-1 sm:pb-0">
+          <a href="#" onclick="switchToSecondPage()" class="nav-link hover:text-blue-600">Grades</a>
+          <a href="#" onclick="switchToSecondPage()" class="nav-link hover:text-blue-600">Tools</a>
+          <a href="#" onclick="switchToSecondPage()" class="nav-link hover:text-blue-600">Communication</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Dashboard Page -->
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 py-6 md:py-8" id="dashboard-page">
+    <div class="flex flex-col md:flex-row md:items-center justify-between mb-8 gap-4">
+      <h1 class="text-3xl font-semibold">Dashboard</h1>
+      <button class="border border-gray-300 px-5 py-2.5 rounded-full text-sm flex items-center gap-2 self-start md:self-auto">
+        <i class="fas fa-calendar"></i> Calendar
+      </button>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+      <!-- Left Column -->
+      <div class="lg:col-span-7 space-y-6">
+        <div class="bg-white rounded-2xl shadow-sm p-6">
+          <div class="flex items-center gap-3 mb-4">
+            <i class="fas fa-file-alt text-xl"></i>
+            <h2 class="font-semibold text-lg">Assignments</h2>
+          </div>
+          <p class="text-gray-500 py-8 text-center">You have no assignments.</p>
+        </div>
+      </div>
+
+      <!-- Right Column -->
+      <div class="lg:col-span-5 space-y-6">
+        <div class="bg-white rounded-2xl shadow-sm p-6">
+          <div class="flex items-center gap-3 mb-4">
+            <i class="fas fa-bell"></i>
+            <h2 class="font-semibold text-lg">Notification Center</h2>
+          </div>
+          <div class="space-y-5 text-sm">
+            <div>
+              <p class="text-blue-600 font-medium">System Notifications (0)</p>
+              <p class="text-gray-500">No notifications</p>
+            </div>
+            <div>
+              <p class="text-blue-600 font-medium">Instructor Announcements (0)</p>
+              <p class="text-gray-500">No announcements</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl shadow-sm p-6">
+          <div class="flex items-center gap-3 mb-4">
+            <i class="fas fa-book"></i>
+            <h2 class="font-semibold text-lg">Table of Contents</h2>
+          </div>
+          <p class="text-blue-600 font-medium">Activities</p>
+        </div>
+
+        <div class="bg-white rounded-2xl shadow-sm p-6">
+          <div class="flex items-center gap-3 mb-4">
+            <i class="fas fa-chart-bar"></i>
+            <h2 class="font-semibold text-lg">Grades</h2>
+          </div>
+          <div class="text-6xl font-bold text-emerald-600">87.4%</div>
+          <p class="text-gray-600">Cumulative</p>
+          
+          <div class="mt-8 pt-6 border-t">
+            <div class="text-3xl font-semibold">258/262</div>
+            <p class="text-sm text-gray-500">Assignments completed</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Second Page -->
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 py-8 hidden" id="second-page">
+    <h1 class="text-3xl font-semibold mb-6">Hello, Emma. Let's get started.</h1>
+    <div class="bg-white rounded-3xl shadow-sm p-8 md:p-12 text-center">
+      <p class="text-xl text-gray-600">This page appears when you click Grades, Tools, Communication, or the course name.</p>
+      <p class="mt-6 text-gray-500">You can customize this further later.</p>
+    </div>
+  </div>
+
+  <!-- Profile Modal -->
+  <div id="profileModal" class="hidden fixed inset-0 bg-black/60 flex items-center justify-center z-50 p-4">
+    <div class="bg-white rounded-3xl p-8 w-full max-w-xs sm:max-w-sm">
+      <div class="flex justify-end">
+        <button onclick="hideProfile()" class="text-3xl leading-none">&times;</button>
+      </div>
+      <div class="text-center">
+        <div class="w-28 h-28 mx-auto bg-blue-600 rounded-full flex items-center justify-center text-6xl mb-6">👩‍🎓</div>
+        <h2 class="text-2xl font-semibold">Emma Hann</h2>
+        <p class="text-gray-600 mt-1">emhann2@gmail.com</p>
+      </div>
+      <button onclick="hideProfile()" 
+              class="mt-10 w-full py-4 bg-gray-100 hover:bg-gray-200 rounded-2xl text-sm font-medium transition">
+        Close
+      </button>
+    </div>
+  </div>
+
+  <script>
+    function showProfile() {
+      document.getElementById('profileModal').classList.remove('hidden');
+    }
+
+    function hideProfile() {
+      document.getElementById('profileModal').classList.add('hidden');
+    }
+
+    function switchToSecondPage() {
+      document.getElementById('dashboard-page').classList.add('hidden');
+      document.getElementById('second-page').classList.remove('hidden');
+    }
+
+    function goToDashboard() {
+      document.getElementById('dashboard-page').classList.remove('hidden');
+      document.getElementById('second-page').classList.add('hidden');
+    }
+  </script>
+</body>
+</html>
